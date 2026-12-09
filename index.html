@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gingerbread Village — Factory Guildmas Stop O</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,sans-serif;background:#1b1035;color:#fff7e8}
+  header{padding:2rem 1.5rem 0;text-align:center}
+  h1{margin:.2rem 0;font-size:clamp(2rem,6vw,4rem)}
+  p.sub{opacity:.85;margin:.4rem auto 1.2rem;max-width:42rem}
+  button{background:#ff7a1a;border:0;color:#fff;padding:.7rem 1.1rem;border-radius:999px;font-weight:700;cursor:pointer}
+  .scene{position:relative;max-width:1100px;margin:1rem auto 3rem;height:min(70vh,620px);border-radius:28px;overflow:hidden;
+    background:linear-gradient(#2b1a5e 0 55%,#efe6ff 55% 72%,#fff 72%)}
+  .moon{position:absolute;right:12%;top:8%;width:90px;height:90px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 60px #ffe9a8}
+  .hill{position:absolute;inset:auto 0 0;height:38%;background:#fff;border-radius:50% 50% 0 0/18% 18% 0 0}
+  .house{position:absolute;width:170px;cursor:pointer;text-align:center;transition:transform .25s}
+  .house:hover{transform:translateY(-6px) scale(1.03)}
+  .roof{width:0;height:0;margin:auto;border-left:95px solid transparent;border-right:95px solid transparent;border-bottom:65px solid #b85c2e}
+  .body{height:105px;background:#c97b43;border:3px solid #8a4b22;border-radius:8px;position:relative}
+  .body:before{content:"";position:absolute;inset:18px 22px;background:#7a3f1e;border-radius:50%}
+  .win{position:absolute;top:26px;width:26px;height:32px;background:#cfd8ff;border-radius:6px;transition:.3s}
+  .win.l{left:22px}.win.r{right:22px}
+  .lit .win{background:#ffd75e;box-shadow:0 0 24px #ffd75e}
+  .label{margin-top:.4rem;font-weight:700;text-shadow:0 1px 6px #000}
+  .tree{position:absolute;font-size:52px}.snow{position:absolute;color:#fff;opacity:.9;animation:fall 7s linear infinite}
+  @keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(90vh)}}
+  footer{max-width:1100px;margin:0 auto 3rem;padding:0 1.5rem;line-height:1.6;color:#e9e2ff}
+  code{background:#33235f;padding:.15rem .4rem;border-radius:.35rem}
+</style>
+</head>
+<body>
+<header>
+  <div>🎄 Factory Guildmas · Stop O — Gingerbread Village</div>
+  <h1>Gingerbread Village</h1>
+  <p class="sub">Six candy houses built as one little Guildmas street. Click a house to light its windows. Built for the Dec 4 stop of the 12 Days of Guildmas.</p>
+  <button id="lightAll">Light all six houses</button>
+  <div id="count" aria-live="polite" style="margin-top:.7rem">0 / 6 lit</div>
+</header>
+
+<main class="scene" id="scene">
+  <div class="moon"></div><div class="hill"></div>
+</main>
+
+<footer>
+  <h2>How it was built</h2>
+  <p>A single-file web page: CSS gingerbread houses with candy roofs, a snowfield, pine trees, falling snow and a click-to-light interaction.
+  Houses are generated from a small JavaScript data list, so adding a seventh house is one line.</p>
+  <p>Submission note: Stop O asks for a link to the village plus one line on how it was built. This file is that village.</p>
+</footer>
+
+<script>
+const houses=[
+ {name:"Factory HQ",left:"6%",bottom:"18%",color:"#ff7a1a"},
+ {name:"Droid Bakery",left:"24%",bottom:"30%",color:"#e63946"},
+ {name:"Candy Station",left:"43%",bottom:"14%",color:"#2a9d8f"},
+ {name:"Peppermint Library",left:"61%",bottom:"28%",color:"#457b9d"},
+ {name:"Snow Train Depot",left:"78%",bottom:"17%",color:"#f4a261"},
+ {name:"Guildmas Town Hall",left:"34%",bottom:"42%",color:"#9b5de5"},
+];
+const scene=document.getElementById('scene'), count=document.getElementById('count');
+houses.forEach((h,i)=>{
+  const el=document.createElement('div'); el.className='house';
+  el.style.left=h.left; el.style.bottom=h.bottom;
+  el.innerHTML=`<div class="roof" style="border-bottom-color:${h.color}"></div><div class="body"><span class="win l"></span><span class="win r"></span></div><div class="label">🍬 ${h.name}</div>`;
+  el.title=`Light ${h.name}`;
+  el.onclick=()=>{el.classList.toggle('lit');update()};
+  scene.appendChild(el);
+});
+["8%","18%","30%","52%","70%","86%"].forEach((x,i)=>{const t=document.createElement('div');t.className='tree';t.textContent='🎄';t.style.left=x;t.style.bottom=(8+i*3)+'%';scene.appendChild(t)});
+for(let i=0;i<28;i++){const s=document.createElement('div');s.className='snow';s.textContent='❄';s.style.left=(Math.random()*98)+'%';s.style.top=(-5-Math.random()*20)+'%';s.style.animationDuration=(6+Math.random()*6)+'s';scene.appendChild(s)}
+function update(){count.textContent=document.querySelectorAll('.house.lit').length+' / 6 lit'}
+document.getElementById('lightAll').onclick=()=>document.querySelectorAll('.house').forEach(h=>h.classList.add('lit'))||update();
+</script>
+</body>
+</html>
